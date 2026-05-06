@@ -12,12 +12,13 @@ class PostListBody extends ConsumerWidget {
     PostListModel? model = ref.watch(postListProvider); // 창고 생성중
 
     if (model == null) {
-      return Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator());
     }
 
     List<Post> posts = model.posts;
 
     return Padding(
+      // 그림 그려짐
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: ListView.separated(
         itemCount: posts.length,
@@ -27,11 +28,15 @@ class PostListBody extends ConsumerWidget {
 
           return ListTile(
             leading: Text("${post.id}"),
-            title: Text("${post.title}"),
-            subtitle: Text("${post.content}"),
+            title: Text(post.title),
+            subtitle: Text(post.content),
             trailing: const Icon(Icons.arrow_forward_ios),
             onTap: () {
-              Navigator.pushNamed(context, Routes.postDetail);
+              Navigator.pushNamed(
+                context,
+                Routes.postDetail,
+                arguments: post.id,
+              );
             },
           );
         },

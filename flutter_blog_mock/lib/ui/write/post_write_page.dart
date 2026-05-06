@@ -27,7 +27,7 @@ class PostWritePage extends StatelessWidget {
           ),
         ),
       ),
-      body: const PostWriteBody(),
+      body: PostWriteBody(),
     );
   }
 }

@@ -10,24 +10,44 @@ class PostListModel {
 }
 
 // 2. 창고
-
 class PostListVM extends Notifier<PostListModel?> {
   PostRepository repo = PostRepository();
+
   @override
   PostListModel? build() {
-    fetchPosts(); // 2초
+    fetchPosts();
     return null;
   }
 
   void fetchPosts() async {
     List<Post> posts = await repo.findall();
-
     state = PostListModel(posts);
+  }
+
+  Future<void> deletePost(int id) async {
+    // 레포 데이터 삭제
+    PostListModel? prevModel = state;
+    state = null;
+    await repo.deleteById(id);
+
+    List<Post> newPosts = [...?prevModel?.posts];
+    newPosts.removeWhere((post) => post.id == id);
+    state = PostListModel(newPosts);
+  }
+
+  Future<void> savePost(String title, String content) async {
+    PostListModel? prevModel = state;
+    state = null;
+
+    Post post = await repo.save(title, content);
+
+    List<Post> newPosts = [...?prevModel?.posts, post];
+    PostListModel nextModel = PostListModel(newPosts);
+    state = nextModel;
   }
 }
 
 // 3. 창고 관리자 (화면에서 watch, read)
 final postListProvider = NotifierProvider<PostListVM, PostListModel?>(() {
-  print("이거는 watch 혹은 read 할떄 실행됨");
   return PostListVM();
 });

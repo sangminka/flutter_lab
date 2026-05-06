@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_blog_mock/ui/detail/components/post_detail_body.dart';
 
 class PostDetailPage extends StatelessWidget {
-  const PostDetailPage({super.key});
+  int postId;
+  PostDetailPage(this.postId);
+  // const PostDetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class PostDetailPage extends StatelessWidget {
           ),
         ),
       ),
-      body: const PostDetailBody(),
+      body: PostDetailBody(postId),
     );
   }
 }
