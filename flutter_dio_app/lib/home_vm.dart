@@ -25,6 +25,7 @@ class HomeVM extends Notifier<HomeModel?> {
   }
 }
 
+// NotifierProvider 행위을 리턴 값을 저장?
 final homeProvider = NotifierProvider<HomeVM, HomeModel?>(
   () {
     return HomeVM();

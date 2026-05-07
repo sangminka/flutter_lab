@@ -8,6 +8,8 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 창고 생성성
+    // 싱글톤으로 관리됨
     HomeModel? model = ref.watch(homeProvider);
 
     if (model == null) {
